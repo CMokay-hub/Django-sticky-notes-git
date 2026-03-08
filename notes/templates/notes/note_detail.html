@@ -1,0 +1,36 @@
+<!-- notes/templates/notes/note_detail.html -->
+{% extends "base.html" %}
+{% block title %}
+    My Notes - {{ note.title}}
+{% endblock %}
+{% block content %}
+    <h2>
+        {{ note.title }}
+    </h2>
+
+    <p>
+    {% if note.pinned %}
+        <strong>Pinned</strong>
+    {% endif %}
+    </p>
+    <p>
+        Created at: {{ note.created_at }}
+    </p>
+
+    <div style="white-space: pre-wrap; border: 1px solid #ddd; padding: .75rem;">
+    {{ note.content }}
+    </div>
+
+    <p style="margin-top: 1rem;">
+    <a href="{% url 'note_update' pk=note.pk %}">Update Note</a>
+
+    <form method="post" action="{% url 'note_toggle_pinned' pk=note.pk %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">{% if note.pinned %}Unpin{% else %}Pin{% endif %}</button>
+    </form>
+    
+    <a href="{% url 'note_delete' pk=note.pk %}">Delete Note</a>
+
+    <a href="{% url 'note_list' %}">Back to Note List</a>
+    </p>
+{% endblock %}
